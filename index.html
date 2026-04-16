@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanika Patil - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --accent: #f59e0b;
+        }
+        
+        * {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        body {
+            background-color: #09090b;
+        }
+        
+        .sidebar {
+            background: linear-gradient(180deg, #18181b 0%, #09090b 100%);
+        }
+        
+        .nav-tab {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-tab.active {
+            color: #fff;
+            border-bottom: 3px solid #f59e0b;
+            position: relative;
+        }
+        
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(to right, #f59e0b, #fbbf24);
+        }
+        
+        .card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgb(245 158 11 / 0.1), 0 8px 10px -6px rgb(245 158 11 / 0.1);
+        }
+        
+        .timeline-dot {
+            width: 12px;
+            height: 12px;
+            background: #f59e0b;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .timeline-dot::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #f59e0b;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            opacity: 0.3;
+        }
+        
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #f59e0b;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="text-zinc-100">
+    <div class="flex min-h-screen">
+        <!-- LEFT SIDEBAR -->
+        <div class="w-80 sidebar flex flex-col border-r border-zinc-800 p-8 shadow-2xl">
+            
+            <!-- Avatar -->
+            <div class="flex justify-center">
+                <div class="relative">
+                    <img id="avatar" 
+                         src="https://imgs.search.brave.com/6xh1vRtzGg9jqaWq2tipGXpocxvEA19IJI6qnBt4c2o/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly90My5m/dGNkbi5uZXQvanBn/LzA3LzI4LzQ4Lzk4/LzM2MF9GXzcyODQ4/OTgyN19xdFFIamxN/RWVENTNRaFRkVUV0/ZE92TlBRdzIxcFlq/aC5qcGc" 
+                         alt="Sanika Patil"
+                         class="w-40 h-40 rounded-3xl object-cover border-4 border-amber-400 shadow-xl">
+                    <div class="absolute -bottom-1 -right-1 bg-emerald-400 text-emerald-950 text-xs font-bold px-3 py-1 rounded-2xl flex items-center gap-1 shadow-md">
+                        <i class="fa-solid fa-circle-check"></i>
+                        OPEN TO WORK
+                    </div>
+                </div>
+            </div>
+
+            <!-- Name & Title -->
+            <h1 class="text-4xl font-bold text-center mt-6 tracking-tight">Sanika Patil</h1>
+            <p class="text-amber-400 text-center text-lg mt-1 font-medium">Data Engineer</p>
+            <p class="text-zinc-400 text-center text-sm mt-1">3+ Years • AWS | ETL | Redshift</p>
+
+            <!-- Contact Info -->
+            <div class="mt-10 space-y-6">
+                <!-- Email -->
+                <div class="flex gap-4 items-start">
+                    <div class="w-9 h-9 bg-zinc-800 rounded-2xl flex items-center justify-center text-amber-400">
+                        <i class="fa-solid fa-envelope text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-zinc-500">EMAIL</p>
+                        <a href="mailto:sanikapatil98226@gmail.com" 
+                           class="font-medium hover:text-amber-400 transition-colors">sanikapatil98226@gmail.com</a>
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="flex gap-4 items-start">
+                    <div class="w-9 h-9 bg-zinc-800 rounded-2xl flex items-center justify-center text-amber-400">
+                        <i class="fa-solid fa-phone text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-zinc-500">PHONE</p>
+                        <a href="tel:+918623044645" 
+                           class="font-medium hover:text-amber-400 transition-colors">+91 86230 44645</a>
+                    </div>
+                </div>
+
+                <!-- Location -->
+                <div class="flex gap-4 items-start">
+                    <div class="w-9 h-9 bg-zinc-800 rounded-2xl flex items-center justify-center text-amber-400">
+                        <i class="fa-solid fa-location-dot text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-widest text-zinc-500">LOCATION</p>
+                        <p class="font-medium">Pune, Maharashtra, India</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Icons -->
+            <div class="mt-auto pt-10 flex gap-6 justify-center">
+                <a href="https://www.linkedin.com/in/sanika-patil-3a4091190?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" 
+                   class="w-10 h-10 bg-zinc-800 hover:bg-amber-400 hover:text-zinc-900 rounded-2xl flex items-center justify-center text-2xl transition-all">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="#" target="_blank" 
+                   class="w-10 h-10 bg-zinc-800 hover:bg-amber-400 hover:text-zinc-900 rounded-2xl flex items-center justify-center text-2xl transition-all">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+            </div>
+
+            <div class="text-center text-[10px] text-zinc-500 mt-8">
+                 • Powered by sanika patil
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="flex-1 flex flex-col">
+            
+            <!-- TOP NAVIGATION -->
+            <div class="h-16 border-b border-zinc-800 bg-zinc-900 px-10 flex items-center gap-8 text-lg font-medium">
+                <button onclick="switchTab(0)" class="nav-tab active px-6 py-2 flex items-center gap-2" id="tab-0">
+                    <i class="fa-solid fa-user"></i>
+                    <span>About</span>
+                </button>
+                <button onclick="switchTab(1)" class="nav-tab px-6 py-2 flex items-center gap-2" id="tab-1">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Resume</span>
+                </button>
+                <button onclick="switchTab(2)" class="nav-tab px-6 py-2 flex items-center gap-2" id="tab-2">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Portfolio</span>
+                </button>
+                <button onclick="switchTab(3)" class="nav-tab px-6 py-2 flex items-center gap-2" id="tab-3">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Contact</span>
+                </button>
+                
+                <div class="ml-auto flex items-center gap-4">
+                    <a href="https://sanikapatil-portfolio.vercel.app" 
+                       class="text-xs bg-zinc-800 hover:bg-amber-400 hover:text-black px-4 h-8 rounded-2xl flex items-center font-medium transition-colors">
+                        LIVE PREVIEW
+                    </a>
+                    <div class="text-zinc-400 text-sm flex items-center gap-1">
+                        <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+                        Available for opportunities
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTENTS -->
+            <div class="flex-1 overflow-auto p-10" id="main-content">
+
+                <!-- ==================== ABOUT TAB ==================== -->
+                <div id="content-0">
+                    <h2 class="text-5xl font-bold tracking-tighter section-header">About Me</h2>
+                    
+                    <div class="mt-8 max-w-3xl text-zinc-300 leading-relaxed text-lg">
+                        Detail-oriented and performance-driven Data Engineer with 3+ years of hands-on experience in designing, developing, and optimizing scalable ETL pipelines and data warehouse solutions using AWS (S3, Redshift), Python, and SQL.
+                        <br><br>
+                        Proficient in handling large-scale data ingestion, transformation, and integration workflows to support analytics and business intelligence. Adept at collaborating with cross-functional teams and leveraging Agile methodologies for efficient project delivery. Strong advocate for clean, reliable, and well-documented data infrastructure.
+                    </div>
+
+                    <h3 class="mt-12 text-3xl font-semibold mb-6">What I'm Doing</h3>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="card bg-zinc-900 p-6 rounded-3xl border border-zinc-700">
+                            <div class="w-12 h-12 bg-amber-400/10 text-amber-400 rounded-2xl flex items-center justify-center mb-6">
+                                <i class="fa-solid fa-database text-3xl"></i>
+                            </div>
+                            <h4 class="text-xl font-semibold">Data Engineering</h4>
+                            <p class="text-zinc-400 mt-2">Building scalable ETL/ELT pipelines and data warehouses with AWS Redshift & S3 for high-performance analytics.</p>
+                        </div>
+                        
+                        <div class="card bg-zinc-900 p-6 rounded-3xl border border-zinc-700">
+                            <div class="w-12 h-12 bg-amber-400/10 text-amber-400 rounded-2xl flex items-center justify-center mb-6">
+                                <i class="fa-solid fa-cloud text-3xl"></i>
+                            </div>
+                            <h4 class="text-xl font-semibold">Cloud Infrastructure</h4>
+                            <p class="text-zinc-400 mt-2">Expert in AWS S3, Redshift, partitioning strategies, and cost-optimized data lakes.</p>
+                        </div>
+                        
+                        <div class="card bg-zinc-900 p-6 rounded-3xl border border-zinc-700">
+                            <div class="w-12 h-12 bg-amber-400/10 text-amber-400 rounded-2xl flex items-center justify-center mb-6">
+                                <i class="fa-solid fa-chart-simple text-3xl"></i>
+                            </div>
+                            <h4 class="text-xl font-semibold">Data Analytics</h4>
+                            <p class="text-zinc-400 mt-2">Creating interactive dashboards with Tableau, Databricks, and Power BI for business insights.</p>
+                        </div>
+                        
+                        <div class="card bg-zinc-900 p-6 rounded-3xl border border-zinc-700">
+                            <div class="w-12 h-12 bg-amber-400/10 text-amber-400 rounded-2xl flex items-center justify-center mb-6">
+                                <i class="fa-solid fa-code text-3xl"></i>
+                            </div>
+                            <h4 class="text-xl font-semibold">Big Data & SQL</h4>
+                            <p class="text-zinc-400 mt-2">PySpark, Python, SQL optimization, and end-to-end data governance using Hippo & DBeaver.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== RESUME TAB ==================== -->
+                <div id="content-1" class="hidden">
+                    <h2 class="text-5xl font-bold tracking-tighter section-header">Resume</h2>
+
+                    <!-- Education -->
+                    <div class="mt-10">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-graduation-cap text-3xl text-amber-400"></i>
+                            <h3 class="text-2xl font-semibold">Education</h3>
+                        </div>
+                        <div class="mt-6 bg-zinc-900 rounded-3xl p-8 border border-zinc-700">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h4 class="font-semibold text-xl">Bachelor of Engineering in Electronics and Telecommunications</h4>
+                                    <p class="text-amber-400">Sandip Institute of Technology and Research Center, Nashik</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="px-4 py-1 bg-zinc-800 text-xs rounded-3xl">Aug 2017 — May 2020</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="mt-12">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-briefcase text-3xl text-amber-400"></i>
+                            <h3 class="text-2xl font-semibold">Experience</h3>
+                        </div>
+                        
+                        <div class="mt-6 relative pl-8 border-l-2 border-amber-400/30">
+                            <div class="absolute -left-[5px] top-2 timeline-dot"></div>
+                            
+                            <div class="mb-10">
+                                <div class="flex justify-between">
+                                    <h4 class="font-semibold">Data Engineer (3 Years)</h4>
+                                    <span class="text-amber-400 font-medium">Capgemini Engineering, Pune • July 2022 — Present</span>
+                                </div>
+                                <ul class="text-zinc-400 mt-4 space-y-4 text-[15px]">
+                                    <li class="flex gap-3"><span class="text-amber-400 mt-1">•</span> Designed and developed scalable ETL pipelines to extract, transform, and load structured/semi-structured data into Amazon Redshift.</li>
+                                    <li class="flex gap-3"><span class="text-amber-400 mt-1">•</span> Utilized Amazon S3 as centralized data lake with optimized partitioning.</li>
+                                    <li class="flex gap-3"><span class="text-amber-400 mt-1">•</span> Automated data ingestion workflows from S3 to Redshift.</li>
+                                    <li class="flex gap-3"><span class="text-amber-400 mt-1">•</span> Achieved 30% reduction in query execution time through Redshift performance tuning.</li>
+                                    <li class="flex gap-3"><span class="text-amber-400 mt-1">•</span> Built data models and optimized queries for Tableau reporting.</li>
+                                    <li class="flex gap-3"><span class="text-amber-400 mt-1">•</span> Managed data governance with Hippo and Agile delivery.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Achievements / Certificates -->
+                    <div class="mt-12">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-trophy text-3xl text-amber-400"></i>
+                            <h3 class="text-2xl font-semibold">Achievements &amp; Certificates</h3>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mt-6">
+                            <div class="card bg-zinc-900 p-6 rounded-3xl border border-zinc-700">
+                                <p class="font-medium">AWS Cloud Practitioner CLF-C02 2025</p>
+                                <p class="text-sm text-zinc-400 mt-1">Amazon Web Services</p>
+                            </div>
+                            <div class="card bg-zinc-900 p-6 rounded-3xl border border-zinc-700">
+                                <p class="font-medium">SQL: The Complete SQL Bootcamp</p>
+                                <p class="text-sm text-zinc-400 mt-1">Udemy</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- My Skills -->
+                    <div class="mt-12">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-chart-bar text-3xl text-amber-400"></i>
+                            <h3 class="text-2xl font-semibold">My Skills</h3>
+                        </div>
+                        <div class="mt-6 space-y-8">
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-medium">AWS (S3 + Redshift)</span>
+                                    <span class="text-amber-400">92%</span>
+                                </div>
+                                <div class="h-3 bg-zinc-800 rounded-3xl overflow-hidden">
+                                    <div class="h-full w-[92%] bg-gradient-to-r from-amber-400 to-yellow-300"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-medium">SQL &amp; PySpark</span>
+                                    <span class="text-amber-400">95%</span>
+                                </div>
+                                <div class="h-3 bg-zinc-800 rounded-3xl overflow-hidden">
+                                    <div class="h-full w-[95%] bg-gradient-to-r from-amber-400 to-yellow-300"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-medium">Python + Pandas</span>
+                                    <span class="text-amber-400">88%</span>
+                                </div>
+                                <div class="h-3 bg-zinc-800 rounded-3xl overflow-hidden">
+                                    <div class="h-full w-[88%] bg-gradient-to-r from-amber-400 to-yellow-300"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-medium">ETL / Data Warehousing</span>
+                                    <span class="text-amber-400">90%</span>
+                                </div>
+                                <div class="h-3 bg-zinc-800 rounded-3xl overflow-hidden">
+                                    <div class="h-full w-[90%] bg-gradient-to-r from-amber-400 to-yellow-300"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-medium">Tableau + Databricks</span>
+                                    <span class="text-amber-400">85%</span>
+                                </div>
+                                <div class="h-3 bg-zinc-800 rounded-3xl overflow-hidden">
+                                    <div class="h-full w-[85%] bg-gradient-to-r from-amber-400 to-yellow-300"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-sm mb-2">
+                                    <span class="font-medium">Agile + GitHub</span>
+                                    <span class="text-amber-400">82%</span>
+                                </div>
+                                <div class="h-3 bg-zinc-800 rounded-3xl overflow-hidden">
+                                    <div class="h-full w-[82%] bg-gradient-to-r from-amber-400 to-yellow-300"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== PORTFOLIO TAB ==================== -->
+                <div id="content-2" class="hidden">
+                    <h2 class="text-5xl font-bold tracking-tighter section-header">Portfolio</h2>
+                    <p class="text-zinc-400 mt-4">Major projects delivered at Capgemini (confidential client work). Here are key highlights:</p>
+                    
+                    <div class="grid grid-cols-3 gap-6 mt-8">
+                        <div class="card bg-zinc-900 rounded-3xl p-6 border border-zinc-700">
+                            <div class="text-amber-400 text-sm mb-3">ETL PIPELINE</div>
+                            <h4 class="font-semibold">Scalable Data Ingestion System</h4>
+                            <p class="text-sm text-zinc-400 mt-3">Built end-to-end ETL pipelines using AWS S3 → Redshift with 30% faster query performance.</p>
+                            <div class="mt-6 text-xs bg-zinc-800 w-fit px-4 py-2 rounded-3xl">AWS • Python • SQL</div>
+                        </div>
+                        
+                        <div class="card bg-zinc-900 rounded-3xl p-6 border border-zinc-700">
+                            <div class="text-amber-400 text-sm mb-3">DATA WAREHOUSE</div>
+                            <h4 class="font-semibold">Centralized Data Lake Optimization</h4>
+                            <p class="text-sm text-zinc-400 mt-3">Implemented partitioning strategy and automated workflows for cost-efficient analytics.</p>
+                            <div class="mt-6 text-xs bg-zinc-800 w-fit px-4 py-2 rounded-3xl">Redshift • S3 • Tableau</div>
+                        </div>
+                        
+                        <div class="card bg-zinc-900 rounded-3xl p-6 border border-zinc-700">
+                            <div class="text-amber-400 text-sm mb-3">GOVERNANCE</div>
+                            <h4 class="font-semibold">Enterprise Data Quality Framework</h4>
+                            <p class="text-sm text-zinc-400 mt-3">End-to-end traceability using Hippo with schema validation and error handling.</p>
+                            <div class="mt-6 text-xs bg-zinc-800 w-fit px-4 py-2 rounded-3xl">DBeaver • PySpark • Agile</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== CONTACT TAB ==================== -->
+                <div id="content-3" class="hidden">
+                    <h2 class="text-5xl font-bold tracking-tighter section-header">Let's Connect</h2>
+                    
+                    <div class="max-w-lg mt-10 bg-zinc-900 rounded-3xl p-10">
+                        <form id="contact-form" onsubmit="handleSubmit(event)">
+                            <div class="grid grid-cols-2 gap-6">
+                                <div>
+                                    <label class="text-xs tracking-widest text-zinc-400">YOUR NAME</label>
+                                    <input type="text" id="name" class="mt-2 w-full bg-zinc-800 border border-transparent focus:border-amber-400 rounded-2xl px-6 py-4 outline-none">
+                                </div>
+                                <div>
+                                    <label class="text-xs tracking-widest text-zinc-400">YOUR EMAIL</label>
+                                    <input type="email" id="email" class="mt-2 w-full bg-zinc-800 border border-transparent focus:border-amber-400 rounded-2xl px-6 py-4 outline-none">
+                                </div>
+                            </div>
+                            <div class="mt-6">
+                                <label class="text-xs tracking-widest text-zinc-400">MESSAGE</label>
+                                <textarea id="message" rows="5" class="mt-2 w-full bg-zinc-800 border border-transparent focus:border-amber-400 rounded-3xl px-6 py-4 outline-none resize-none"></textarea>
+                            </div>
+                            <button type="submit" class="mt-8 w-full bg-amber-400 hover:bg-amber-300 text-zinc-950 font-semibold py-5 rounded-3xl flex items-center justify-center gap-2 transition-colors">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                SEND MESSAGE
+                            </button>
+                        </form>
+                    </div>
+
+                    <p class="text-center text-zinc-400 mt-10">Or just drop me an email at <span class="text-amber-400">sanikapatil98226@gmail.com</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabIndex) {
+            document.querySelectorAll('#main-content > div').forEach(div => {
+                div.classList.add('hidden')
+            });
+            document.getElementById(`content-${tabIndex}`).classList.remove('hidden');
+            
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active')
+            });
+            document.getElementById(`tab-${tabIndex}`).classList.add('active');
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-check"></i> MESSAGE SENT!`;
+            btn.style.backgroundColor = '#10b981';
+            
+            setTimeout(() => {
+                alert("✅ Message sent successfully! (This is a demo.)");
+                btn.innerHTML = originalText;
+                btn.style.backgroundColor = '';
+                e.target.reset();
+            }, 1800);
+        }
+
+        window.onload = function() {
+            console.log('🚀 Sanika Patil Portfolio loaded perfectly!');
+            // Avatar click feature completely removed as you requested
+        }
+    </script>
+</body>
+</html>
